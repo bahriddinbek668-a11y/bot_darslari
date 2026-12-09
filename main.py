@@ -2,14 +2,26 @@ import asyncio,logging
 from aiogram import Bot,Dispatcher
 from config.settings import token
 from handlers.start import rt as start
+from handlers.mashina import rt as mashina
+from handlers.rang import rt as rang
+from handlers.salom import rt as salom
+from handlers.oqituvchi import rt as oqituvchi
+from handlers.oquvchi import rt as oquvchi
+
 dp = Dispatcher()
 async def main():
     bot = Bot(token)
 
     dp.include_router(start)
-
+    dp.include_router(mashina)
+    dp.include_router(rang)
+    dp.include_router(salom)
+    dp.include_router(oqituvchi)
+    dp.include_router(oquvchi)
 
     await dp.start_polling(bot)
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO)
     asyncio.run(main())
+
+
